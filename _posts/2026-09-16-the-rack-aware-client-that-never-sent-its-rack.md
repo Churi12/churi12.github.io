@@ -4,6 +4,7 @@ title: "The rack-aware client that never sent its rack"
 date: 2026-09-16
 author: Miguel Santos
 tags: [mimir]
+pr_status: merged
 ---
 
 Someone ran Mimir on ingest storage with a rack-aware Kafka, three replicas per partition spread across three availability zones, and `-ingest-storage.kafka.client-rack` set on every ingester. They then measured their cross-AZ traffic and found it sitting at a flat two thirds. Which is exactly the number you get if the rack setting does nothing at all, because with RF=3 and randomly placed leaders, two out of every three reads leave the zone.
@@ -86,4 +87,4 @@ There were two `ConcurrentFetchers` construction sites, not one. I only found th
 
 And moving code invalidates prose you have already published. Relocating that warning falsified four separate claims in a PR description that was already open: where the warning lived, which file the test was in, what the flag help said, and a promise about a changelog placeholder that had already been dealt with. Nobody rejects a PR for a stale description, which is exactly why it is worth going back and fixing.
 
-The change is in [grafana/mimir#16605](https://github.com/grafana/mimir/pull/16605).
+The change is in [grafana/mimir#16605](https://github.com/grafana/mimir/pull/16605), now merged.

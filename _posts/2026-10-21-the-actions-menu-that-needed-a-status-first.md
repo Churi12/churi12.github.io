@@ -4,6 +4,7 @@ title: "The actions menu that needed a status first"
 date: 2026-10-21
 author: Miguel Santos
 tags: [argo-cd]
+pr_status: merged
 ---
 
 Argo CD lets you run actions on a resource from the UI: restart a Deployment, resume a paused Rollout, promote a canary. Which actions show up, and which are greyed out, is decided by a small Lua script per resource kind. A user reported that for an Argo Rollout with no `status`, the whole menu failed to load:
@@ -72,4 +73,4 @@ Argo CD tests these scripts with YAML fixtures in `action_test.yaml`: an input o
 
 A crash hides everything behind it. While discovery failed on line 15, nobody could reach the Resume action with a nil status, so nobody could find that it failed too. When you fix a crash, the code after it starts running on inputs it has never seen. It is worth reading what becomes reachable, not just the line that threw.
 
-The change is in [argoproj/argo-cd#30331](https://github.com/argoproj/argo-cd/pull/30331).
+The change is in [argoproj/argo-cd#30331](https://github.com/argoproj/argo-cd/pull/30331), now merged.
