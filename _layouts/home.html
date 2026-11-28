@@ -2,28 +2,35 @@
 layout: default
 ---
 
+{%- assign tools = "argo-cd,mimir,alloy,istio,loki,tempo,karpenter,external-dns,airflow,external-secrets" | split: "," -%}
 <section class="hero">
-  <div class="prompt">
-    <span class="prompt-sigil">$</span>
-    <span class="prompt-cmd">whoami</span>
+  <div class="hero-text">
+    <h1 class="hero-title">{{ page.heading | default: site.tagline }}</h1>
+    <p class="hero-tagline">{{ content | strip_html | strip }}</p>
+    <p class="hero-count">{{ site.posts.size }} write-ups, each one an upstream fix to a tool I run at work.</p>
   </div>
-  <h1 class="hero-title">{{ page.heading | default: site.tagline }}</h1>
-  <p class="hero-tagline">{{ content | strip_html | strip }}</p>
+  <div class="hero-sheet" aria-hidden="true">
+    {%- for t in tools -%}
+    <div class="sheet-tile">{% include cover.html tag=t seed=t %}<span class="sheet-name">{{ t }}</span></div>
+    {%- endfor -%}
+  </div>
 </section>
 
-<section class="post-feed">
-  <div class="feed-label"><span class="prompt-sigil">$</span> ls ./writing</div>
+<section class="post-feed" aria-label="Writing">
   {% for post in site.posts %}
-  <article class="post-card">
+  {%- assign tool_tag = post.tags | first -%}
+  <article class="post-card{% if forloop.first %} is-latest{% endif %}">
     <a class="post-card-link" href="{{ post.url | relative_url }}">
-      <div class="post-card-status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <time class="post-card-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
-        {% if post.tags.size > 0 %}<span class="post-card-tag">{{ post.tags | first }}</span>{% endif %}
+      {% include cover.html tag=tool_tag seed=post.title %}
+      <div class="post-card-text">
+        <div class="post-card-status">
+          {% if tool_tag %}<span class="post-card-tag" data-tool="{{ tool_tag }}">{{ tool_tag }}</span>{% endif %}
+          <time class="post-card-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+          {% if post.pr_status == 'merged' %}{% include merged-badge.html %}{% endif %}
+        </div>
+        <h2 class="post-card-title">{{ post.title }}</h2>
+        {% if forloop.first %}<p class="post-card-excerpt">{{ post.excerpt | strip_html | truncate: 200 }}</p>{% endif %}
       </div>
-      <h2 class="post-card-title">{% if post.tags.size > 0 %}{% assign tool_tag = post.tags | first %}{% include tool-icon.html tag=tool_tag %}{% endif %}{{ post.title }}{% if post.pr_status == 'merged' %}{% include merged-badge.html %}{% endif %}</h2>
-      <p class="post-card-excerpt">{{ post.excerpt | strip_html | truncate: 165 }}</p>
-      <span class="post-card-more">cat article &rarr;</span>
     </a>
   </article>
   {% endfor %}

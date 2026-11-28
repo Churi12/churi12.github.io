@@ -1,256 +1,234 @@
 ---
 ---
 
-/* =========================================================================
-   Miguel Santos — "the terminal as editorial." Dark.
-   A considered dark theme: layered ink surfaces (never pure black), off-white
-   text with a real hierarchy, and a single muted teal signal used only for
-   prompts, status, and links. The personality is the typography and the
-   terminal vernacular, not a neon glow.
-
-   Type:   IBM Plex Sans (display + body) / IBM Plex Mono (structure, code)
-   Palette: deep ink base, raised panel, off-white text, muted teal signal
-   ========================================================================= */
+/* Riso field notes: cool paper, navy ink, and one two-colour print per tool.
+   The covers are the loud part; everything else stays quiet. */
 
 :root {
-  --bg:        #0e1217;   /* deep ink, faint blue-green undertone, not #000 */
-  --panel:     #161c23;   /* raised surface: footer, table head, hover */
-  --ink:       #eef2f6;   /* brightest: headings, titles */
-  --body:      #b2bdc8;   /* body text */
-  --muted:     #6f7d8a;   /* meta, captions */
-  --signal:    #19bd95;   /* dots, prompt sigil, brand mark */
-  --link:      #38d2ad;   /* links + hover — brighter for dark legibility */
-  --rule:      #232b34;   /* hairlines, borders */
-  --code-bg:   #0a0d11;   /* code: a deep terminal window */
-  --code-fg:   #d8dee8;
-  --code-bd:   #232c35;
-  --chip-bg:   rgba(25, 189, 149, 0.14);
-  --maxw:      720px;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --paper:   #e9edf4;
+  --sheet:   #f7f9fc;
+  --ink:     #17204a;
+  --body:    #333c5e;
+  --muted:   #6b7392;
+  --rule:    #cfd5e3;
+  --link:    #2340d8;
+  --code-bg: #17204a;
+  --code-fg: #e7ebf7;
+
+  --blue:   #2457ff;
+  --pink:   #ff4f86;
+  --yellow: #ffc21a;
+  --teal:   #00a48a;
+  --orange: #ff6a2b;
+  --violet: #6c4cff;
+  --green:  #2fae4e;
+
+  --maxw: 1120px;
+  --textw: 680px;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 }
 
+/* Ink pairs per tool: a = main print, b = offset under-print, t = paper tint. */
+[data-tool]            { --a: var(--ink);    --b: var(--pink);   --t: #dfe4f0; }
+[data-tool="argo-cd"]  { --a: var(--blue);   --b: var(--orange); --t: #ffe3d4; }
+[data-tool="mimir"]    { --a: var(--violet); --b: var(--yellow); --t: #fff1c7; }
+[data-tool="alloy"]    { --a: var(--pink);   --b: var(--blue);   --t: #dbe4ff; }
+[data-tool="istio"]    { --a: var(--teal);   --b: var(--violet); --t: #e4defe; }
+[data-tool="loki"]     { --a: var(--orange); --b: var(--yellow); --t: #fff0c2; }
+[data-tool="tempo"]    { --a: var(--blue);   --b: var(--yellow); --t: #fff3cc; }
+[data-tool="karpenter"]{ --a: var(--orange); --b: var(--teal);   --t: #d2f2ea; }
+[data-tool="external-dns"] { --a: var(--teal); --b: var(--orange); --t: #ffe2d3; }
+[data-tool="airflow"]  { --a: var(--green);  --b: var(--pink);   --t: #ffdde8; }
+[data-tool="external-secrets"] { --a: var(--violet); --b: var(--orange); --t: #ffe2d3; }
+
 * { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+.hero > *, .post-feed > *, .post-card-link > * { min-width: 0; }
+.post-card-title, .hero-title { overflow-wrap: anywhere; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--body);
-  font-family: var(--sans);
-  font-size: 18px;
-  line-height: 1.72;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.68;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
-a { color: var(--link); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 2px; }
-
-::selection { background: rgba(25, 189, 149, 0.28); color: var(--ink); }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+::selection { background: var(--yellow); color: var(--ink); }
 
 /* --- Nav ---------------------------------------------------------------- */
 
-.nav {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(14, 18, 23, 0.82);
-  backdrop-filter: saturate(180%) blur(12px);
-  -webkit-backdrop-filter: saturate(180%) blur(12px);
-  border-bottom: 1px solid var(--rule);
-}
+.nav { border-bottom: 2px solid var(--ink); background: var(--paper); }
 .nav-inner {
-  max-width: var(--maxw); margin: 0 auto; padding: 0 24px;
-  height: 62px; display: flex; align-items: center; justify-content: space-between;
+  max-width: var(--maxw); margin: 0 auto; padding: 0 24px; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
 }
-.brand {
-  font-family: var(--mono); font-weight: 600; font-size: 1rem; color: var(--ink);
+.brand { font-family: var(--display); font-weight: 800; font-size: 1.15rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.nav-links { font-family: var(--display); font-weight: 500; font-size: 1rem; }
+.nav-links a { color: var(--ink); margin-left: 24px; text-decoration: none; }
+.nav-links a:hover { text-decoration: underline; }
+
+.page { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; min-height: calc(100vh - 140px); }
+
+/* --- Covers: the signature ---------------------------------------------- */
+
+.cover {
+  position: relative; overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background-color: var(--t);
+  background-image: radial-gradient(color-mix(in srgb, var(--a) 22%, transparent) 1.2px, transparent 1.4px);
+  background-size: 14px 14px;
+  border-radius: 6px;
 }
-.brand:hover { color: var(--ink); text-decoration: none; }
-.brand-path { color: var(--signal); }
-.nav-links { font-family: var(--mono); font-size: 0.9rem; }
-.nav-links a { color: var(--muted); margin-left: 22px; }
-.nav-links a:hover { color: var(--link); text-decoration: none; }
+.cover-ink { position: absolute; inset: 0; display: grid; place-items: center; }
+.cover .tool-icon { width: 100%; height: 100%; border: 0; background: none; border-radius: 0; display: grid; place-items: center; }
+.cover .tool-icon svg { width: 58%; height: auto; max-height: 86%; overflow: visible; }
+.cover-ink-a { color: var(--a); mix-blend-mode: multiply; }
+.cover-ink-a svg { stroke-width: 2.4; }
+.cover-ink-b { color: var(--b); transform: translate(3.5%, 4%); }
+.cover-ink-b svg { stroke-width: 4.2; opacity: 0.9; }
 
-/* --- Page shell --------------------------------------------------------- */
+/* Four compositions so neighbouring covers of the same tool differ. */
+.cover.v1 .cover-ink { transform: rotate(-12deg) scale(1.25) translate(-14%, 8%); }
+.cover.v1 .cover-ink-b { transform: rotate(-12deg) scale(1.25) translate(-11%, 12%); }
+.cover.v2 .cover-ink { transform: scale(2.1) translate(18%, -10%); }
+.cover.v2 .cover-ink-b { transform: scale(2.1) translate(20.5%, -7.5%); }
+.cover.v3 .cover-ink { transform: rotate(8deg) scale(0.8) translate(-24%, 0); }
+.cover.v3 .cover-ink-b { transform: rotate(8deg) scale(0.8) translate(-19%, 6%); }
 
-.page {
-  max-width: var(--maxw); margin: 0 auto; padding: 0 24px;
-  min-height: calc(100vh - 62px - 72px);
+/* --- Hero --------------------------------------------------------------- */
+
+.hero {
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center;
+  padding: 64px 0 56px; border-bottom: 2px solid var(--ink);
 }
-
-/* --- Hero: the shell prompt (signature) --------------------------------- */
-
-.hero { padding: 76px 0 44px; border-bottom: 1px solid var(--rule); }
-
-.prompt { font-family: var(--mono); font-size: 0.95rem; color: var(--muted); margin-bottom: 22px; }
-.prompt-sigil { color: var(--signal); font-weight: 600; margin-right: 8px; }
-.prompt-cmd { color: var(--ink); }
-.prompt-cmd::after {
-  content: "";
-  display: inline-block; width: 8px; height: 1.05em;
-  background: var(--signal); margin-left: 6px; vertical-align: text-bottom;
-  animation: blink 1.2s steps(1) infinite;
-}
-@keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
-
 .hero-title {
-  margin: 0 0 18px;
-  font-size: 3rem; font-weight: 700; line-height: 1.06;
-  letter-spacing: -0.03em; color: var(--ink); max-width: 17ch;
+  margin: 0 0 20px; font-family: var(--display); font-weight: 800;
+  font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 0.98; letter-spacing: -0.035em;
+  color: var(--ink);
 }
-.hero-tagline { margin: 0; font-size: 1.2rem; line-height: 1.55; color: var(--muted); max-width: 48ch; }
+.hero-tagline { margin: 0 0 14px; font-size: 1.2rem; max-width: 34ch; }
+.hero-count { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1rem; color: var(--muted); max-width: 36ch; }
 
-/* --- Post feed ---------------------------------------------------------- */
+.hero-sheet {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+  padding: 14px; background: var(--sheet); border: 2px solid var(--ink); border-radius: 8px;
+  transform: rotate(1.2deg);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.sheet-tile .cover { aspect-ratio: 1; border-radius: 4px; }
+.sheet-name { display: block; margin-top: 4px; font-family: var(--mono); font-size: 0.62rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.post-feed { padding: 18px 0 56px; }
+/* --- Feed --------------------------------------------------------------- */
 
-.feed-label { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); padding: 14px 0; margin-bottom: 4px; }
-.feed-label .prompt-sigil { margin-right: 8px; }
-
-.post-card { border-top: 1px solid var(--rule); }
-.post-card:last-child { border-bottom: 1px solid var(--rule); }
-.post-card-link { display: block; padding: 28px 0; color: inherit; }
-.post-card-link:hover { text-decoration: none; }
-.post-card-link:hover .post-card-title { color: var(--link); }
+.post-feed {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 32px;
+  padding: 56px 0 80px;
+}
+.post-card-link { display: block; color: inherit; text-decoration: none; }
+.post-card-link .cover { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.post-card-link:hover .cover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
+.post-card-link:hover .post-card-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.post-card-text { padding-top: 16px; }
 
 .post-card-status, .post-status {
-  display: flex; align-items: center; gap: 10px;
-  font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin-bottom: 10px;
-}
-.status-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--signal); box-shadow: 0 0 0 3px rgba(25, 189, 149, 0.20);
-  flex: none;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  font-family: var(--display); font-weight: 500; font-size: 0.88rem; color: var(--muted); margin-bottom: 8px;
 }
 .post-card-tag {
-  font-family: var(--mono); font-size: 0.74rem; color: var(--link);
-  background: var(--chip-bg); padding: 2px 8px; border-radius: 4px;
+  font-family: var(--display); font-weight: 700; font-size: 0.8rem; color: var(--sheet);
+  background: var(--a); padding: 1px 9px; border-radius: 999px;
 }
-.status-sep { color: var(--rule); }
-
 .post-card-title {
-  margin: 0 0 8px; font-size: 1.5rem; font-weight: 600; line-height: 1.22;
-  letter-spacing: -0.02em; color: var(--ink); transition: color 0.12s ease;
+  margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.32rem;
+  line-height: 1.18; letter-spacing: -0.02em; color: var(--ink);
 }
-.post-card-excerpt { margin: 0 0 12px; color: var(--body); font-size: 1rem; }
-.post-card-more { font-family: var(--mono); font-size: 0.85rem; font-weight: 500; color: var(--link); }
+.post-card-excerpt { margin: 12px 0 0; font-size: 1.05rem; max-width: 52ch; }
 
-/* --- Tool icons (original geometric marks, tinted by palette) ----------- */
+/* The newest post spans the row with the cover beside the text. */
+.post-card.is-latest { grid-column: 1 / -1; }
+.post-card.is-latest .post-card-link { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+.post-card.is-latest .post-card-text { padding-top: 0; }
+.post-card.is-latest .post-card-title { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.04; letter-spacing: -0.03em; }
 
-.tool-icon {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 26px; height: 26px; flex: none;
-  border: 1px solid var(--rule); border-radius: 6px;
-  background: var(--chip-bg); color: var(--link);
-  vertical-align: middle;
-}
-.tool-icon svg { width: 15px; height: 15px; }
-
-/* In the feed, the mark sits just left of the title. */
-.post-card-title .tool-icon {
-  margin-right: 10px; transform: translateY(-1px);
-  transition: border-color 0.12s ease, color 0.12s ease;
-}
-.post-card-link:hover .tool-icon { border-color: var(--link); }
-
-/* On the article, a labeled mark above the title. */
-.post-tool-mark {
-  display: inline-flex; align-items: center; gap: 9px;
-  margin-bottom: 16px;
-}
-.post-tool-name {
-  font-family: var(--mono); font-size: 0.8rem; font-weight: 500;
-  color: var(--link); letter-spacing: 0.01em;
-}
-
-/* --- Merged badge (git-merge mark, signals a landed PR) ----------------- */
+/* --- Merged badge ------------------------------------------------------- */
 
 .merged-badge {
   display: inline-flex; align-items: center; gap: 5px;
-  vertical-align: middle; margin-left: 12px;
-  font-family: var(--mono); font-size: 0.62em; font-weight: 600;
-  letter-spacing: 0.04em; text-transform: lowercase;
-  color: var(--signal);
-  background: var(--chip-bg); border: 1px solid rgba(25, 189, 149, 0.35);
-  padding: 3px 8px 3px 6px; border-radius: 999px;
-  position: relative; top: -0.12em;
+  font-family: var(--display); font-weight: 700; font-size: 0.8rem; color: var(--green);
 }
-.merged-badge svg { width: 13px; height: 13px; flex: none; }
-.merged-badge-text { line-height: 1; }
-/* In the feed the title turns teal on hover; keep the badge legible there. */
-.post-card-link:hover .merged-badge { border-color: var(--link); }
+.merged-badge svg { width: 14px; height: 14px; flex: none; }
 
-/* --- Post / page -------------------------------------------------------- */
+/* --- Post ----------------------------------------------------------------*/
 
-.post { padding: 44px 0 64px; }
-.post-back { font-family: var(--mono); font-size: 0.85rem; color: var(--muted); display: inline-block; margin-bottom: 24px; }
-.post-back:hover { color: var(--link); text-decoration: none; }
-.post-title { margin: 0 0 16px; font-size: 2.4rem; font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); }
-.post-status { margin: 0 0 40px; }
+.post { max-width: var(--textw); margin: 0 auto; padding: 40px 0 80px; }
+.post-back { display: inline-block; margin-bottom: 24px; font-family: var(--display); font-weight: 500; font-size: 0.95rem; color: var(--ink); }
+.post-cover { margin: 0 -60px 28px; }
+.post-cover .cover { aspect-ratio: 21 / 9; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.post-title {
+  margin: 0 0 40px; font-family: var(--display); font-weight: 800;
+  font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.03; letter-spacing: -0.035em; color: var(--ink);
+}
 
-.post-body { font-size: 1.06rem; }
 .post-body > *:first-child { margin-top: 0; }
-.post-body h2 {
-  margin: 2em 0 0.6em; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.02em;
-  color: var(--ink); padding-bottom: 0.3em; border-bottom: 1px solid var(--rule);
-}
-.post-body h3 { margin: 1.7em 0 0.5em; font-size: 1.18rem; font-weight: 600; color: var(--ink); }
-.post-body p, .post-body ul, .post-body ol { margin: 0 0 1.25em; }
+.post-body h2 { margin: 2.2em 0 0.5em; font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+.post-body h3 { margin: 1.8em 0 0.4em; font-family: var(--display); font-weight: 700; font-size: 1.22rem; color: var(--ink); }
+.post-body p, .post-body ul, .post-body ol { margin: 0 0 1.2em; }
 .post-body strong { color: var(--ink); font-weight: 600; }
-.post-body a { font-weight: 500; }
+.post-body img { max-width: 100%; height: auto; border-radius: 6px; }
 
-/* --- Code --------------------------------------------------------------- */
-
-code {
-  font-family: var(--mono); font-size: 0.85em;
-  background: var(--chip-bg); color: #66e2c1;
-  padding: 0.13em 0.4em; border-radius: 5px;
-}
+code { font-family: var(--mono); font-size: 0.82em; background: #dde3f0; color: var(--ink); padding: 0.1em 0.36em; border-radius: 4px; }
 pre {
-  background: var(--code-bg); color: var(--code-fg);
-  border: 1px solid var(--code-bd); border-radius: 10px;
-  padding: 18px 20px; overflow-x: auto;
-  font-family: var(--mono); font-size: 0.84rem; line-height: 1.6; margin: 0 0 1.5em;
+  background: var(--code-bg); color: var(--code-fg); border-radius: 8px;
+  padding: 20px 22px; overflow-x: auto; margin: 0 0 1.5em;
+  font-family: var(--mono); font-size: 0.8rem; line-height: 1.6;
+  box-shadow: 6px 6px 0 var(--yellow);
 }
 pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
 
-/* --- Tables ------------------------------------------------------------- */
+.post-body table { width: 100%; border-collapse: collapse; margin: 0 0 1.6em; font-size: 0.92rem; display: block; overflow-x: auto; }
+.post-body th, .post-body td { border: 1px solid var(--rule); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+.post-body th { background: var(--sheet); color: var(--ink); font-family: var(--display); font-weight: 700; }
 
-.post-body table { width: 100%; border-collapse: collapse; margin: 0 0 1.6em; font-size: 0.95rem; }
-.post-body th, .post-body td { border: 1px solid var(--rule); padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; }
-.post-body th { background: var(--panel); color: var(--ink); font-weight: 600; font-family: var(--mono); font-size: 0.85rem; }
-
-/* --- Blockquote --------------------------------------------------------- */
-
-.post-body blockquote { margin: 0 0 1.5em; padding: 4px 0 4px 18px; border-left: 3px solid var(--signal); color: var(--muted); }
-.post-body blockquote p { margin: 0; }
+.post-body blockquote { margin: 0 0 1.5em; padding: 14px 20px; background: #fff1c7; border-left: 4px solid var(--yellow); border-radius: 0 6px 6px 0; color: var(--ink); }
+.post-body blockquote p:last-child { margin: 0; }
 
 /* --- Footer ------------------------------------------------------------- */
 
-.footer { border-top: 1px solid var(--rule); background: var(--panel); }
+.footer { border-top: 2px solid var(--ink); }
 .footer-inner {
   max-width: var(--maxw); margin: 0 auto; padding: 24px;
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-  font-family: var(--mono); font-size: 0.84rem; color: var(--muted);
+  font-family: var(--display); font-size: 0.92rem; color: var(--muted);
 }
-.footer-inner .comment { color: var(--muted); }
-.footer-links a { color: var(--muted); margin-left: 16px; }
+.footer-links a { color: var(--ink); margin-left: 18px; }
 .footer-links a:first-child { margin-left: 0; }
-.footer-links a:hover { color: var(--link); }
 
 /* --- Responsive + a11y -------------------------------------------------- */
 
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; }
+  .post-feed { grid-template-columns: repeat(2, 1fr); }
+  .post-cover { margin: 0 0 28px; }
+}
 @media (max-width: 600px) {
-  body { font-size: 17px; }
-  .hero { padding: 52px 0 36px; }
-  .hero-title { font-size: 2.2rem; }
-  .post-title { font-size: 1.8rem; }
+  body { font-size: 18px; }
+  .hero { padding: 40px 0; }
+  .hero-sheet { grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 8px; box-shadow: 5px 5px 0 var(--ink); }
+  .sheet-name { display: none; }
+  .post-feed { grid-template-columns: 1fr; gap: 36px; padding-top: 40px; }
+  .post-card.is-latest .post-card-link { grid-template-columns: 1fr; gap: 16px; }
   .nav-links a { margin-left: 14px; }
-  .footer-inner { flex-direction: column; }
+  .post-cover .cover { box-shadow: 5px 5px 0 var(--ink); }
 }
 
-*:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 2px; }
+*:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .prompt-cmd::after { animation: none; }
   * { transition: none !important; }
 }
