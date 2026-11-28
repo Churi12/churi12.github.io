@@ -1,4 +1,7 @@
 ---
+image: /assets/img/2026-10-21-the-actions-menu-that-needed-a-status-first.webp
+pr_repo: argoproj/argo-cd
+pr_number: 30331
 layout: post
 title: "The actions menu that needed a status first"
 date: 2026-10-21

@@ -11,14 +11,14 @@ Live at **https://churi12.github.io**.
 - **Built by a GitHub Actions workflow** (`.github/workflows/jekyll.yml`), not the
   legacy Pages builder. Pages `build_type` is set to `workflow`. This matters:
   the legacy builder did not apply custom layouts/CSS correctly.
-- **Design direction: "riso field notes"** (since 2026-11-28, replaced the dark
-  terminal look). Cool paper `#e9edf4`, navy ink `#17204a`, and riso inks per tool
-  set by `data-tool` in `assets/style.css`. The signature is the cover: each post
-  gets `_includes/cover.html`, the tool mark printed twice in two inks with an
-  offset, one of four compositions picked by title length. The hero shows a
-  contact sheet of every tool. Type is Bricolage Grotesque (display, meta) +
-  Source Serif 4 (body) + IBM Plex Mono (code only). The newest post spans the
-  feed row; the rest are a 3 column grid.
+- **Design direction: "the terminal as editorial."** Dark, layered-ink palette
+  (base `#0e1217`, never pure black), off-white text, one muted teal signal
+  (`#19bd95` / links `#38d2ad`) used ONLY for prompts, status dots, tags, links.
+  Type is IBM Plex Sans (display/body) + IBM Plex Mono (structure/code). The
+  signature elements are the `$ whoami` shell-prompt hero and the `kubectl`-style
+  status-line post metadata (green dot · ISO date · tag). Favicon is a vector
+  `>_` prompt in `assets/favicon.svg`. Avoid the AI-cliché "pure-black + neon-green
+  hacker" look — the restraint is the point.
 
 ## Layout / file map
 
@@ -144,3 +144,20 @@ longer 1:1).
 The five remaining unbadged posts are mimir #15709, mimir #15740, karpenter #9264,
 external-secrets #7160 (all four still open upstream) and
 argo-cd #28905 (closed unmerged — never badge that one).
+
+## Post images (added 2026-11-28)
+
+Every post has a real image: a screenshot of the key diff of its upstream PR, taken
+from the GitHub files view in dark mode. Front matter carries `image:` (also used by
+jekyll-seo-tag as og:image), `pr_repo:` and `pr_number:`. The feed shows it under the
+excerpt, the article shows it above the body with a `$ git show repo#n` caption.
+Files are `assets/img/<post-slug>.webp`, 1600x880 (800x440 at 2x).
+
+To make one for a new post, use the chrome-devtools MCP: emulate dark and
+`800x440x2`, open `https://github.com/<repo>/pull/<n>/files`, run
+`../archive/scripts/pr_diff_crop.js` with evaluate_script, then take_screenshot as
+webp to the path above. The script picks the first non-test file and the 15 lines
+with the most changes; set `window.__prefer = 'pkg/'` via initScript to force a
+directory. A generated or decorative cover was tried on 2026-11-28 and rejected as AI
+slop; keep images real.
+

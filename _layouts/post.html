@@ -2,18 +2,26 @@
 layout: default
 ---
 
-{%- assign tool_tag = page.tags | first -%}
 <article class="post">
   <header class="post-header">
-    <a class="post-back" href="{{ '/' | relative_url }}">&larr; All writing</a>
-    <div class="post-cover">{% include cover.html tag=tool_tag seed=page.title %}</div>
+    <a class="post-back" href="{{ '/' | relative_url }}">&larr; cd ..</a>
+    {% if page.tags.size > 0 %}{% assign tool_tag = page.tags | first %}<div class="post-tool-mark">{% include tool-icon.html tag=tool_tag %}<span class="post-tool-name">{{ tool_tag }}</span></div>{% endif %}
+    <h1 class="post-title">{{ page.title }}{% if page.pr_status == 'merged' %}{% include merged-badge.html %}{% endif %}</h1>
     <div class="post-status">
-      {% if tool_tag %}<span class="post-card-tag" data-tool="{{ tool_tag }}">{{ tool_tag }}</span>{% endif %}
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
-      {% if page.pr_status == 'merged' %}{% include merged-badge.html %}{% endif %}
+      <span class="status-dot" aria-hidden="true"></span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+      <span class="status-sep">·</span>
+      <span>{{ page.author | default: site.author }}</span>
+      {% if page.tags.size > 0 %}<span class="status-sep">·</span><span class="post-card-tag">{{ page.tags | first }}</span>{% endif %}
     </div>
-    <h1 class="post-title">{{ page.title }}</h1>
   </header>
+
+  {% if page.image %}
+  <figure class="post-figure">
+    <img src="{{ page.image | relative_url }}" alt="The diff from the upstream pull request" width="800" height="440">
+    {% if page.pr_repo %}<figcaption><span class="prompt-sigil">$</span> git show <a href="https://github.com/{{ page.pr_repo }}/pull/{{ page.pr_number }}/files">{{ page.pr_repo }}#{{ page.pr_number }}</a></figcaption>{% endif %}
+  </figure>
+  {% endif %}
 
   <div class="post-body">
     {{ content }}

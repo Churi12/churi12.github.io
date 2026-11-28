@@ -1,4 +1,7 @@
 ---
+image: /assets/img/2026-06-28-istio-built-the-validation-context-then-refused-to-authorize-it.webp
+pr_repo: istio/istio
+pr_number: 60720
 layout: post
 title: "Istio built the validation context, then refused to authorize it"
 date: 2026-06-28

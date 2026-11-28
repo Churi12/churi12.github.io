@@ -1,4 +1,7 @@
 ---
+image: /assets/img/2026-06-18-the-service-the-ingress-pointed-at-did-not-exist.webp
+pr_repo: grafana/mimir
+pr_number: 15740
 layout: post
 title: "When zone-aware Mimir pointed its ingress at a service that was never created"
 date: 2026-06-18

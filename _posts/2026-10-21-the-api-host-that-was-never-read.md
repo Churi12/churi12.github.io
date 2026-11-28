@@ -1,4 +1,7 @@
 ---
+image: /assets/img/2026-10-21-the-api-host-that-was-never-read.webp
+pr_repo: external-secrets/external-secrets
+pr_number: 7160
 layout: post
 title: "The API host that was never read"
 date: 2026-10-21

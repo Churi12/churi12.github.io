@@ -1,4 +1,7 @@
 ---
+image: /assets/img/2026-07-26-argo-cd-resolved-my-helm-chart-as-a-git-repo.webp
+pr_repo: argoproj/argo-cd
+pr_number: 28904
 layout: post
 title: "Argo CD resolved my Helm chart as a git repo"
 date: 2026-07-26

@@ -1,4 +1,7 @@
 ---
+image: /assets/img/2026-06-17-loki-retention-object-store-lifecycle.webp
+pr_repo: grafana/loki
+pr_number: 22437
 layout: post
 title: "Loki retention and object store lifecycle policies: the rule that quietly corrupts your bucket"
 date: 2026-06-17

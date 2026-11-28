@@ -1,4 +1,7 @@
 ---
+image: /assets/img/2026-06-18-running-loki-canary-to-catch-silent-log-loss.webp
+pr_repo: grafana/loki
+pr_number: 22438
 layout: post
 title: "Running loki-canary to catch the logs Loki silently drops"
 date: 2026-06-18

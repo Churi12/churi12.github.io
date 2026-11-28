@@ -1,4 +1,7 @@
 ---
+image: /assets/img/2026-09-16-the-autocomplete-answer-that-arrived-too-late.webp
+pr_repo: grafana/grafana-tempo-datasource
+pr_number: 259
 layout: post
 title: "The autocomplete answer that arrived too late"
 date: 2026-09-16

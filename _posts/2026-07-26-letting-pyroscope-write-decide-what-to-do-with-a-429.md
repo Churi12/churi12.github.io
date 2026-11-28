@@ -1,4 +1,7 @@
 ---
+image: /assets/img/2026-07-26-letting-pyroscope-write-decide-what-to-do-with-a-429.webp
+pr_repo: grafana/alloy
+pr_number: 6763
 layout: post
 title: "Letting pyroscope.write decide what to do with a 429"
 date: 2026-07-26

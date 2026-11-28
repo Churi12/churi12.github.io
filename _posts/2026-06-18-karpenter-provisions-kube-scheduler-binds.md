@@ -1,4 +1,7 @@
 ---
+image: /assets/img/2026-06-18-karpenter-provisions-kube-scheduler-binds.webp
+pr_repo: aws/karpenter-provider-aws
+pr_number: 9264
 layout: post
 title: "Karpenter provisions, kube-scheduler binds: why your pod landed somewhere surprising"
 date: 2026-06-18

@@ -1,4 +1,7 @@
 ---
+image: /assets/img/2026-07-30-two-green-prs-one-broken-master.webp
+pr_repo: argoproj/argo-cd
+pr_number: 28979
 layout: post
 title: "Two green PRs, one broken master"
 date: 2026-07-30

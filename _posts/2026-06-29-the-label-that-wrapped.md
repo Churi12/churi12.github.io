@@ -1,4 +1,7 @@
 ---
+image: /assets/img/2026-06-29-the-label-that-wrapped.webp
+pr_repo: grafana/grafana-tempo-datasource
+pr_number: 205
 layout: post
 title: "The label that wrapped"
 date: 2026-06-29
