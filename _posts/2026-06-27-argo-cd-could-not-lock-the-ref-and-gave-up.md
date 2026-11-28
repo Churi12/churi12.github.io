@@ -2,6 +2,7 @@
 image: /assets/img/2026-06-27-argo-cd-could-not-lock-the-ref-and-gave-up.webp
 pr_repo: argoproj/argo-cd
 pr_number: 28469
+pr_outcome: "merged in 2 days · approved by crenshaw-dev"
 layout: post
 title: "Argo CD could not lock the ref, so it gave up"
 date: 2026-06-27

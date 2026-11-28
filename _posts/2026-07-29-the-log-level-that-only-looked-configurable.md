@@ -2,6 +2,7 @@
 image: /assets/img/2026-07-29-the-log-level-that-only-looked-configurable.webp
 pr_repo: stackabletech/airflow-operator
 pr_number: 829
+pr_outcome: "merged in 9 days · approved by adwk67"
 layout: post
 title: "The log level that only looked configurable"
 date: 2026-07-29

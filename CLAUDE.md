@@ -161,3 +161,20 @@ with the most changes; set `window.__prefer = 'pkg/'` via initScript to force a
 directory. A generated or decorative cover was tried on 2026-11-28 and rejected as AI
 slop; keep images real.
 
+## Personality pages (added 2026-11-28)
+
+- **PR outcome line.** Each post has `pr_outcome:` front matter, shown under the
+  image caption as a `# ...` comment line. It comes from the public GitHub API via
+  `../archive/scripts/pr_outcomes.py` (writes /tmp/pr_outcomes.json, no token) and is
+  then written into front matter by hand or script. Static on purpose: when a PR
+  merges, update both `pr_status: merged` and `pr_outcome:`. Approvers exclude bots.
+- **Tool filter.** `_includes/tool-filter.html` lists every first tag with a count
+  (home and tool pages). Each tool has `tools/<tool>.md` (layout `tool`, permalink
+  `/tools/<tool>/`). A new tool needs a new file there. Feed cards are one big link,
+  so the tag chip is only a link on post pages.
+- **Things I got wrong** is `mistakes.md` at `/mistakes/`, in the nav. Add to it when
+  something goes wrong upstream; each item ends with a bold **Now:** line.
+- **404.html** is a terminal `cd` error; a tiny inline script fills in the path.
+- **About** uses the GitHub avatar as a placeholder until a real photo is chosen.
+- `CLAUDE.md` is in `_config.yml` exclude. Before 2026-11-28 it was served at
+  /CLAUDE.md on the live site.

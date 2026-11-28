@@ -2,6 +2,7 @@
 image: /assets/img/2026-09-30-the-store-that-remembered-my-secret-forever.webp
 pr_repo: grafana/alloy
 pr_number: 7273
+pr_outcome: "merged in 27 days · approved by ptodev"
 layout: post
 title: "The store that remembered my Secret forever"
 date: 2026-09-30

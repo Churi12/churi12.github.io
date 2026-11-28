@@ -1,0 +1,11 @@
+---
+layout: default
+---
+
+{% assign tool_posts = site.posts | where_exp: "p", "p.tags.first == page.tool" %}
+<section class="post-feed tool-feed">
+  <a class="post-back" href="{{ '/' | relative_url }}">&larr; cd ..</a>
+  <h1 class="feed-label tool-heading"><span class="prompt-sigil">$</span> ls ./writing --tool={{ page.tool }}</h1>
+  {% include tool-filter.html current=page.tool %}
+  {% for post in tool_posts %}{% include post-card.html post=post %}{% endfor %}
+</section>

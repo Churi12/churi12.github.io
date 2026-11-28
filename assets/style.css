@@ -150,6 +150,40 @@ a:hover { text-decoration: underline; text-underline-offset: 2px; }
   border: 1px solid var(--code-bd); border-radius: 10px; background: #0d1117;
 }
 .post-figure figcaption { margin-top: 10px; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.pr-outcome { display: block; margin-top: 2px; color: var(--body); }
+
+/* --- Tool filter (ls ./writing --tool=) -------------------------------- */
+
+.tool-filter {
+  display: flex; flex-wrap: wrap; gap: 6px 8px;
+  font-family: var(--mono); font-size: 0.78rem; padding: 0 0 22px;
+}
+.tool-filter a {
+  color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 8px;
+}
+.tool-filter a:hover { color: var(--link); border-color: var(--link); text-decoration: none; }
+.tool-filter a[aria-current="page"] { color: var(--link); background: var(--chip-bg); border-color: rgba(25, 189, 149, 0.35); }
+.tool-count { color: #4a5664; margin-left: 6px; }
+.tool-filter a:hover .tool-count, .tool-filter a[aria-current="page"] .tool-count { color: var(--muted); }
+
+.tool-feed { padding-top: 44px; }
+.tool-heading { margin: 0; font-weight: 400; color: var(--ink); }
+a.post-card-tag:hover, a.post-tool-name:hover { text-decoration: underline; }
+
+/* --- About photo ------------------------------------------------------- */
+
+.about-photo {
+  display: block; width: 120px; height: 120px; border-radius: 50%;
+  border: 1px solid var(--rule); margin: 0 0 28px;
+}
+
+/* --- 404 --------------------------------------------------------------- */
+
+.term-404 { padding: 76px 0 64px; font-family: var(--mono); font-size: 0.95rem; color: var(--ink); }
+.term-line { margin: 0 0 6px; overflow-wrap: anywhere; }
+.term-err { color: #e8a0a0; margin-bottom: 22px; }
+.term-list { list-style: none; margin: 0 0 22px; padding: 0 0 0 2ch; }
+.term-list li { margin: 0 0 4px; }
 
 /* --- Tool icons (original geometric marks, tinted by palette) ----------- */
 
@@ -263,6 +297,9 @@ pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
   .post-title { font-size: 1.8rem; }
   .nav-links a { margin-left: 14px; }
   .footer-inner { flex-direction: column; }
+}
+@media (max-width: 440px) {
+  .nav-github { display: none; }
 }
 
 *:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 2px; }

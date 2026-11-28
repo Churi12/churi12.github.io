@@ -2,6 +2,7 @@
 image: /assets/img/2026-06-18-builddate-was-busting-my-go-build-cache.webp
 pr_repo: grafana/alloy
 pr_number: 6541
+pr_outcome: "merged in 5 days · approved by jharvey10"
 layout: post
 title: "A timestamp was quietly busting my Go build cache in Alloy"
 date: 2026-06-18

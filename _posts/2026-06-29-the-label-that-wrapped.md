@@ -2,6 +2,7 @@
 image: /assets/img/2026-06-29-the-label-that-wrapped.webp
 pr_repo: grafana/grafana-tempo-datasource
 pr_number: 205
+pr_outcome: "merged in 11 days · approved by mattvella07"
 layout: post
 title: "The label that wrapped"
 date: 2026-06-29

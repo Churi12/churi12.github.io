@@ -2,6 +2,7 @@
 image: /assets/img/2026-06-18-integration-testing-the-mimir-compactor.webp
 pr_repo: grafana/mimir
 pr_number: 15709
+pr_outcome: "open since 2026-06-16 · waiting on review"
 layout: post
 title: "What it takes to integration-test a Mimir compactor (and why I trust the test)"
 date: 2026-06-18

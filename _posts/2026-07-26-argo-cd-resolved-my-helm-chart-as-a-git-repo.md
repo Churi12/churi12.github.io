@@ -2,6 +2,7 @@
 image: /assets/img/2026-07-26-argo-cd-resolved-my-helm-chart-as-a-git-repo.webp
 pr_repo: argoproj/argo-cd
 pr_number: 28904
+pr_outcome: "merged in 4 days · approved by ppapapetrou76, aali309 and pasha-codefresh"
 layout: post
 title: "Argo CD resolved my Helm chart as a git repo"
 date: 2026-07-26

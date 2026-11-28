@@ -2,6 +2,7 @@
 image: /assets/img/2026-06-28-a-cidr-and-a-slash-32-list-should-be-the-same-thing.webp
 pr_repo: istio/istio
 pr_number: 60722
+pr_outcome: "merged in 56 days · approved by ramaraochavali"
 layout: post
 title: "A CIDR and a list of /32s should be the same thing, but one broke the sidecar"
 date: 2026-06-28

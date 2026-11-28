@@ -1,0 +1,14 @@
+{% assign post = include.post %}
+<article class="post-card">
+  <a class="post-card-link" href="{{ post.url | relative_url }}">
+    <div class="post-card-status">
+      <span class="status-dot" aria-hidden="true"></span>
+      <time class="post-card-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+      {% if post.tags.size > 0 %}<span class="post-card-tag">{{ post.tags | first }}</span>{% endif %}
+    </div>
+    <h2 class="post-card-title">{% if post.tags.size > 0 %}{% assign tool_tag = post.tags | first %}{% include tool-icon.html tag=tool_tag %}{% endif %}{{ post.title }}{% if post.pr_status == 'merged' %}{% include merged-badge.html %}{% endif %}</h2>
+    <p class="post-card-excerpt">{{ post.excerpt | strip_html | truncate: 165 }}</p>
+    {% if post.image %}<img class="post-card-thumb" src="{{ post.image | relative_url }}" alt="" loading="lazy" width="800" height="440">{% endif %}
+    <span class="post-card-more">cat article &rarr;</span>
+  </a>
+</article>

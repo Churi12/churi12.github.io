@@ -2,6 +2,7 @@
 image: /assets/img/2026-06-27-a-secret-got-printed-as-a-go-struct-into-my-scrape-target.webp
 pr_repo: grafana/alloy
 pr_number: 6605
+pr_outcome: "merged in 40 days · approved by kalleep"
 layout: post
 title: "A secret got printed as a Go struct into my scrape target"
 date: 2026-06-27

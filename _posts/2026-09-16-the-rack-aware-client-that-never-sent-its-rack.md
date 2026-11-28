@@ -2,6 +2,7 @@
 image: /assets/img/2026-09-16-the-rack-aware-client-that-never-sent-its-rack.webp
 pr_repo: grafana/mimir
 pr_number: 16605
+pr_outcome: "merged in 56 days · approved by narqo"
 layout: post
 title: "The rack-aware client that never sent its rack"
 date: 2026-09-16

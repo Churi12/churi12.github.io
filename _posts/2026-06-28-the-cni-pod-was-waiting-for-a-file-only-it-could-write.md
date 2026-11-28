@@ -2,6 +2,7 @@
 image: /assets/img/2026-06-28-the-cni-pod-was-waiting-for-a-file-only-it-could-write.webp
 pr_repo: istio/istio
 pr_number: 60721
+pr_outcome: "merged in 39 days · approved by sridhargaddam"
 layout: post
 title: "The CNI pod was waiting for a file only it could write"
 date: 2026-06-28

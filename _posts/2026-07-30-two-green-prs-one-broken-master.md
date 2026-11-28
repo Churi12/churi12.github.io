@@ -2,6 +2,7 @@
 image: /assets/img/2026-07-30-two-green-prs-one-broken-master.webp
 pr_repo: argoproj/argo-cd
 pr_number: 28979
+pr_outcome: "merged the same day, and so did follow-up #28984 · approved by pasha-codefresh"
 layout: post
 title: "Two green PRs, one broken master"
 date: 2026-07-30

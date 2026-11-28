@@ -1,0 +1,20 @@
+---
+layout: default
+permalink: /404.html
+title: Not found
+sitemap: false
+---
+
+<section class="term-404">
+  <p class="term-line"><span class="prompt-sigil">$</span> cd <span class="term-path">this-page</span></p>
+  <p class="term-line term-err">bash: cd: <span class="term-path">this-page</span>: No such file or directory</p>
+  <p class="term-line"><span class="prompt-sigil">$</span> ls ./writing | head -3</p>
+  <ul class="term-list">
+    {% for post in site.posts limit:3 %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {% endfor %}
+  </ul>
+  <p class="term-line"><span class="prompt-sigil">$</span> <a href="{{ '/' | relative_url }}">cd ~</a></p>
+</section>
+<script>
+  document.querySelectorAll(".term-path").forEach(function (el) { el.textContent = location.pathname; });
+</script>

@@ -1,0 +1,6 @@
+{% assign tool_groups = site.posts | group_by_exp: "p", "p.tags.first" | sort: "name" %}
+<nav class="tool-filter" aria-label="Filter posts by tool">
+  <a href="{{ '/' | relative_url }}"{% if include.current == nil %} aria-current="page"{% endif %}>all<span class="tool-count">{{ site.posts.size }}</span></a>
+  {% for g in tool_groups %}<a href="{{ '/tools/' | append: g.name | append: '/' | relative_url }}"{% if include.current == g.name %} aria-current="page"{% endif %}>{{ g.name }}<span class="tool-count">{{ g.size }}</span></a>
+  {% endfor %}
+</nav>
