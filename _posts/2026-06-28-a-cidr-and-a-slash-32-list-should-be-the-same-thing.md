@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-06-28-a-cidr-and-a-slash-32-list-should-be-the-same-thing.webp
+image: /assets/og/2026-06-28-a-cidr-and-a-slash-32-list-should-be-the-same-thing.jpg
+diff_image: /assets/img/2026-06-28-a-cidr-and-a-slash-32-list-should-be-the-same-thing.webp
 pr_repo: istio/istio
 pr_number: 60722
 pr_outcome: "merged in 56 days · approved by ramaraochavali"

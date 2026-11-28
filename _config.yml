@@ -2,7 +2,7 @@ title: Miguel Santos
 tagline: Infrastructure &amp; platform engineering notes
 author: Miguel Santos
 description: >-
-  Infrastructure and platform engineering. Kubernetes, AWS, ArgoCD, Karpenter,
+  Infrastructure and platform engineering. Kubernetes, AWS, Argo CD, Karpenter,
   and the Grafana stack, and the things I learn fixing them.
 url: "https://churi12.github.io"
 github_username: churi12
@@ -17,6 +17,10 @@ future: true
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  posts_limit: 100
 
 # We ship our own layouts and styles, so don't pull in a theme.
 exclude:
@@ -24,4 +28,5 @@ exclude:
   - Gemfile.lock
   - README.md
   - CLAUDE.md
+  - _preview
   - vendor

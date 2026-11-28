@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-10-21-the-actions-menu-that-needed-a-status-first.webp
+image: /assets/og/2026-10-21-the-actions-menu-that-needed-a-status-first.jpg
+diff_image: /assets/img/2026-10-21-the-actions-menu-that-needed-a-status-first.webp
 pr_repo: argoproj/argo-cd
 pr_number: 30331
 pr_outcome: "merged in 9 days · approved by crenshaw-dev · cherry-picked to 3.3 through 3.6"

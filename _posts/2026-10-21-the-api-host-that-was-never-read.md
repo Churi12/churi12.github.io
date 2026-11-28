@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-10-21-the-api-host-that-was-never-read.webp
+image: /assets/og/2026-10-21-the-api-host-that-was-never-read.jpg
+diff_image: /assets/img/2026-10-21-the-api-host-that-was-never-read.webp
 pr_repo: external-secrets/external-secrets
 pr_number: 7160
 pr_outcome: "open since 2026-10-21 · waiting on review"

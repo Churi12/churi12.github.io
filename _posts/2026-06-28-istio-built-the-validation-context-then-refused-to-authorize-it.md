@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-06-28-istio-built-the-validation-context-then-refused-to-authorize-it.webp
+image: /assets/og/2026-06-28-istio-built-the-validation-context-then-refused-to-authorize-it.jpg
+diff_image: /assets/img/2026-06-28-istio-built-the-validation-context-then-refused-to-authorize-it.webp
 pr_repo: istio/istio
 pr_number: 60720
 pr_outcome: "merged in 39 days · approved by ramaraochavali"

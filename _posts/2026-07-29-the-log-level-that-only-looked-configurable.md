@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-07-29-the-log-level-that-only-looked-configurable.webp
+image: /assets/og/2026-07-29-the-log-level-that-only-looked-configurable.jpg
+diff_image: /assets/img/2026-07-29-the-log-level-that-only-looked-configurable.webp
 pr_repo: stackabletech/airflow-operator
 pr_number: 829
 pr_outcome: "merged in 9 days · approved by adwk67"

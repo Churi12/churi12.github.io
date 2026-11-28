@@ -12,13 +12,14 @@ layout: default
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
       <span class="status-sep">·</span>
       <span>{{ page.author | default: site.author }}</span>
+      {% assign minutes = content | strip_html | number_of_words | plus: 110 | divided_by: 220 | at_least: 1 %}<span class="status-sep">·</span><span>{{ minutes }} min read</span>
       {% if page.tags.size > 0 %}<span class="status-sep">·</span><a class="post-card-tag" href="{{ '/tools/' | append: tool_tag | append: '/' | relative_url }}" title="All posts about {{ tool_tag }}">{{ tool_tag }}</a>{% endif %}
     </div>
   </header>
 
-  {% if page.image %}
+  {% if page.diff_image %}
   <figure class="post-figure">
-    <img src="{{ page.image | relative_url }}" alt="The diff from the upstream pull request" width="800" height="440">
+    <img src="{{ page.diff_image | relative_url }}" alt="The diff from the upstream pull request" width="800" height="440">
     {% if page.pr_repo %}<figcaption><span class="prompt-sigil">$</span> git show <a href="https://github.com/{{ page.pr_repo }}/pull/{{ page.pr_number }}/files">{{ page.pr_repo }}#{{ page.pr_number }}</a>{% if page.pr_outcome %}<span class="pr-outcome"># {{ page.pr_outcome }}</span>{% endif %}</figcaption>{% endif %}
   </figure>
   {% endif %}
@@ -26,4 +27,27 @@ layout: default
   <div class="post-body">
     {{ content }}
   </div>
+
+  {% assign same_tool = site.posts | where_exp: "p", "p.tags.first == page.tags.first" | where_exp: "p", "p.url != page.url" %}
+  <nav class="post-end" aria-label="More posts">
+    {% if same_tool.size > 0 %}
+    <p class="post-end-label"><span class="prompt-sigil">$</span> ls ./writing --tool={{ page.tags.first }}</p>
+    <ul class="post-end-list">
+      {% for p in same_tool limit:3 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+      {% endfor %}{% if same_tool.size > 3 %}<li class="post-end-all"><a href="{{ '/tools/' | append: page.tags.first | append: '/' | relative_url }}">all {{ same_tool.size | plus: 1 }} {{ page.tags.first }} posts</a></li>{% endif %}
+    </ul>
+    {% endif %}
+    <div class="post-end-pager">
+      {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><small>&larr; older</small><span>{{ page.previous.title }}</span></a>{% endif %}
+      {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>newer &rarr;</small><span>{{ page.next.title }}</span></a>{% endif %}
+    </div>
+  </nav>
 </article>
+<script>
+  document.querySelectorAll(".post-body h2[id], .post-body h3[id]").forEach(function (h) {
+    var a = document.createElement("a");
+    a.className = "heading-anchor"; a.href = "#" + h.id; a.textContent = "#";
+    a.setAttribute("aria-label", "Link to this section");
+    h.appendChild(a);
+  });
+</script>

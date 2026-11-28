@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-06-18-builddate-was-busting-my-go-build-cache.webp
+image: /assets/og/2026-06-18-builddate-was-busting-my-go-build-cache.jpg
+diff_image: /assets/img/2026-06-18-builddate-was-busting-my-go-build-cache.webp
 pr_repo: grafana/alloy
 pr_number: 6541
 pr_outcome: "merged in 5 days · approved by jharvey10"

@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-06-27-argo-cd-could-not-lock-the-ref-and-gave-up.webp
+image: /assets/og/2026-06-27-argo-cd-could-not-lock-the-ref-and-gave-up.jpg
+diff_image: /assets/img/2026-06-27-argo-cd-could-not-lock-the-ref-and-gave-up.webp
 pr_repo: argoproj/argo-cd
 pr_number: 28469
 pr_outcome: "merged in 2 days · approved by crenshaw-dev"

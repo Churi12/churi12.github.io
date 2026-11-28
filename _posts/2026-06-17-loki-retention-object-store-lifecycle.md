@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-06-17-loki-retention-object-store-lifecycle.webp
+image: /assets/og/2026-06-17-loki-retention-object-store-lifecycle.jpg
+diff_image: /assets/img/2026-06-17-loki-retention-object-store-lifecycle.webp
 pr_repo: grafana/loki
 pr_number: 22437
 pr_outcome: "merged in 13 days · approved by JStickler"

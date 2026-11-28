@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-06-29-the-label-that-wrapped.webp
+image: /assets/og/2026-06-29-the-label-that-wrapped.jpg
+diff_image: /assets/img/2026-06-29-the-label-that-wrapped.webp
 pr_repo: grafana/grafana-tempo-datasource
 pr_number: 205
 pr_outcome: "merged in 11 days · approved by mattvella07"

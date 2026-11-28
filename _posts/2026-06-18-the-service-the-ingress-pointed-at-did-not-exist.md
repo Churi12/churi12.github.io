@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-06-18-the-service-the-ingress-pointed-at-did-not-exist.webp
+image: /assets/og/2026-06-18-the-service-the-ingress-pointed-at-did-not-exist.jpg
+diff_image: /assets/img/2026-06-18-the-service-the-ingress-pointed-at-did-not-exist.webp
 pr_repo: grafana/mimir
 pr_number: 15740
 pr_outcome: "open since 2026-06-18 · waiting on review"

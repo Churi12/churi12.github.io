@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-06-18-karpenter-provisions-kube-scheduler-binds.webp
+image: /assets/og/2026-06-18-karpenter-provisions-kube-scheduler-binds.jpg
+diff_image: /assets/img/2026-06-18-karpenter-provisions-kube-scheduler-binds.webp
 pr_repo: aws/karpenter-provider-aws
 pr_number: 9264
 pr_outcome: "open since 2026-06-16 · waiting on review"

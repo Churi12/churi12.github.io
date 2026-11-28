@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-06-18-running-loki-canary-to-catch-silent-log-loss.webp
+image: /assets/og/2026-06-18-running-loki-canary-to-catch-silent-log-loss.jpg
+diff_image: /assets/img/2026-06-18-running-loki-canary-to-catch-silent-log-loss.webp
 pr_repo: grafana/loki
 pr_number: 22438
 pr_outcome: "merged in 13 days · approved by JStickler"

@@ -148,10 +148,12 @@ argo-cd #28905 (closed unmerged — never badge that one).
 ## Post images (added 2026-11-28)
 
 Every post has a real image: a screenshot of the key diff of its upstream PR, taken
-from the GitHub files view in dark mode. Front matter carries `image:` (also used by
-jekyll-seo-tag as og:image), `pr_repo:` and `pr_number:`. The feed shows it under the
-excerpt, the article shows it above the body with a `$ git show repo#n` caption.
-Files are `assets/img/<post-slug>.webp`, 1600x880 (800x440 at 2x).
+from the GitHub files view in dark mode. Front matter carries `diff_image:` (the webp
+shown on the page), `image:` (a JPG copy used only as og:image, because LinkedIn does
+not take WebP), `pr_repo:` and `pr_number:`. The feed shows the diff under the excerpt,
+the article shows it above the body with a `$ git show repo#n` caption.
+Files are `assets/img/<post-slug>.webp`, 1600x880 (800x440 at 2x), and
+`assets/og/<post-slug>.jpg` made with `sips -s format jpeg -s formatOptions 82 -Z 1200`.
 
 To make one for a new post, use the chrome-devtools MCP: emulate dark and
 `800x440x2`, open `https://github.com/<repo>/pull/<n>/files`, run
@@ -178,3 +180,17 @@ slop; keep images real.
 - **About** uses the GitHub avatar as a placeholder until a real photo is chosen.
 - `CLAUDE.md` is in `_config.yml` exclude. Before 2026-11-28 it was served at
   /CLAUDE.md on the live site.
+
+## Review fixes (added 2026-11-28)
+
+- `--muted` is `#7d8a97` so meta text passes 4.5:1 on bg and panel. Do not darken it.
+- Inline `code` may wrap (`overflow-wrap: anywhere`) and tables scroll inside their own
+  box, so no post scrolls sideways at 390px. Check new posts for that on mobile.
+- Code blocks have quiet rouge colours (the "Syntax colours" block in the CSS).
+- Posts end with other posts of the same tool and older/newer links. Headings get a
+  `#` anchor from a small inline script in `post.html`. Reading time is words / 220.
+- `jekyll-sitemap` is in the Gemfile and `_config.yml`, `robots.txt` points at it, and
+  the feed keeps 100 posts. `Gemfile.lock` is gitignored, CI resolves gems fresh.
+- Local build: `docker run --rm -v "$PWD":/srv/jekyll -w /srv/jekyll ruby:3.3 bash -c
+  "bundle install >/dev/null; bundle exec jekyll build -d /tmp/o; cp -r /tmp/o _preview"`.
+  `_preview` is excluded from the build and must never be committed.

@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-07-26-letting-pyroscope-write-decide-what-to-do-with-a-429.webp
+image: /assets/og/2026-07-26-letting-pyroscope-write-decide-what-to-do-with-a-429.jpg
+diff_image: /assets/img/2026-07-26-letting-pyroscope-write-decide-what-to-do-with-a-429.webp
 pr_repo: grafana/alloy
 pr_number: 6763
 pr_outcome: "merged in 2 days · approved by korniltsev-grafanista"

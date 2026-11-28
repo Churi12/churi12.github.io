@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-09-16-the-ipv6-address-i-was-told-to-bracket.webp
+image: /assets/og/2026-09-16-the-ipv6-address-i-was-told-to-bracket.jpg
+diff_image: /assets/img/2026-09-16-the-ipv6-address-i-was-told-to-bracket.webp
 pr_repo: grafana/mimir
 pr_number: 16606
 pr_outcome: "merged in 7 days · approved by narqo"

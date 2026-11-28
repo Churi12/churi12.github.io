@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-09-16-the-autocomplete-answer-that-arrived-too-late.webp
+image: /assets/og/2026-09-16-the-autocomplete-answer-that-arrived-too-late.jpg
+diff_image: /assets/img/2026-09-16-the-autocomplete-answer-that-arrived-too-late.webp
 pr_repo: grafana/grafana-tempo-datasource
 pr_number: 259
 pr_outcome: "merged in 3 days · approved by itsmylife"

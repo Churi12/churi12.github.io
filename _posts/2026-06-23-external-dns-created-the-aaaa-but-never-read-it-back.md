@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-06-23-external-dns-created-the-aaaa-but-never-read-it-back.webp
+image: /assets/og/2026-06-23-external-dns-created-the-aaaa-but-never-read-it-back.jpg
+diff_image: /assets/img/2026-06-23-external-dns-created-the-aaaa-but-never-read-it-back.webp
 pr_repo: kubernetes-sigs/external-dns
 pr_number: 6517
 pr_outcome: "merged in 12 days · approved by u-kai"

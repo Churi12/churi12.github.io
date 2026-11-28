@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-06-18-integration-testing-the-mimir-compactor.webp
+image: /assets/og/2026-06-18-integration-testing-the-mimir-compactor.jpg
+diff_image: /assets/img/2026-06-18-integration-testing-the-mimir-compactor.webp
 pr_repo: grafana/mimir
 pr_number: 15709
 pr_outcome: "open since 2026-06-16 · waiting on review"

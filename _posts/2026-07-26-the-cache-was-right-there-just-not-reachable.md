@@ -1,5 +1,6 @@
 ---
-image: /assets/img/2026-07-26-the-cache-was-right-there-just-not-reachable.webp
+image: /assets/og/2026-07-26-the-cache-was-right-there-just-not-reachable.jpg
+diff_image: /assets/img/2026-07-26-the-cache-was-right-there-just-not-reachable.webp
 pr_repo: argoproj/argo-cd
 pr_number: 28905
 pr_outcome: "closed unmerged · superseded by #28815, opened six days earlier"
