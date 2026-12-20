@@ -110,6 +110,7 @@ Commit, push to `main`, the Actions workflow builds and deploys in ~1 minute.
 - `2026-09-30` The store that remembered my Secret forever → grafana/alloy#7273 (merged 2026-10-28)
 - `2026-10-21` The actions menu that needed a status first → argoproj/argo-cd#30331
 - `2026-10-21` The API host that was never read → external-secrets/external-secrets#7160
+- `2026-12-20` The webhook secret that only changed on restart → argoproj/argo-cd#31859
 
 ## Tool icons (added 2026-06-18)
 
@@ -162,6 +163,12 @@ webp to the path above. The script picks the first non-test file and the 15 line
 with the most changes; set `window.__prefer = 'pkg/'` via initScript to force a
 directory. A generated or decorative cover was tried on 2026-11-28 and rejected as AI
 slop; keep images real.
+
+Since 2026-12 GitHub serves new PRs in the `/changes` view, which has no `table.diff-table`,
+so the crop script returns `no loaded diff`. Then render the real diff instead: the 15
+most-changed lines of the main file from `git diff`, as GitHub-dark HTML, screenshotted at
+800x440x2 with the chrome-devtools MCP as webp (macOS `sips` cannot write webp and fails
+silently, leaving the old file). The script is a function: run it with format function.
 
 ## Personality pages (added 2026-11-28)
 
