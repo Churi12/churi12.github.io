@@ -50,7 +50,7 @@ I also added the case to the runbook. The out-of-order section now lists "a targ
 
 ## What is not covered yet
 
-Native histograms have stale markers too, as a histogram whose sum is the stale NaN. The Copilot review on the PR pointed that out, and it is right. The histogram loop still goes through `ProcessErr`, so an out-of-order histogram stale marker is still counted as a plain out-of-order sample. I kept the first version to floats, which is what the issue describes, and the histogram case is the next change on the same PR or a follow-up, whichever the maintainers prefer.
+Native histograms have stale markers too, as a histogram whose sum is the stale NaN. The Copilot review on the PR pointed out that my first version only handled floats, and it was right. The helper is now `ProcessSampleErr`, the histogram loop calls it with `h.Sum`, and a second test covers an out-of-order histogram stale marker.
 
 ## What I took from it
 
