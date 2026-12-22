@@ -48,7 +48,7 @@ On the old code the test fails because the discard lands under `sample-out-of-or
 
 I also added the case to the runbook. The out-of-order section now lists "a target went away and came back quickly" as a cause, and there is a short new section for the new reason saying it is harmless and can be left out of alerts. That is the part someone will actually read at 3am, so it felt as important as the code.
 
-## What is not covered yet
+## Histograms too
 
 Native histograms have stale markers too, as a histogram whose sum is the stale NaN. The Copilot review on the PR pointed out that my first version only handled floats, and it was right. The helper is now `ProcessSampleErr`, the histogram loop calls it with `h.Sum`, and a second test covers an out-of-order histogram stale marker.
 
