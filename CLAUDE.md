@@ -111,6 +111,10 @@ Commit, push to `main`, the Actions workflow builds and deploys in ~1 minute.
 - `2026-10-21` The actions menu that needed a status first → argoproj/argo-cd#30331
 - `2026-10-21` The API host that was never read → external-secrets/external-secrets#7160
 - `2026-12-20` The webhook secret that only changed on restart → argoproj/argo-cd#31859
+- `2026-12-21` The trace lookup that asked for the wrong name → kiali/kiali#10741
+- `2026-12-21` The dry-run that picked a random instance type → aws/karpenter-provider-aws#10084
+- `2026-12-22` The scaling rules that only knew one name → grafana/mimir#17850
+- `2026-12-22` The stale marker that looked like lost data → grafana/mimir#17851
 
 ## Tool icons (added 2026-06-18)
 
@@ -121,7 +125,7 @@ labeled badge). The marks are ORIGINAL minimal geometry in the site's teal/mono 
 alloy = fused diamonds, external-dns = two linked nodes / a record resolving to an
 address, argo-cd = octagon ring with sync arrow, istio = three nodes wired through a
 center / the sidecar mesh, tempo = a trace waterfall / staggered spans on a
-timeline, airflow = a DAG fanning out into two downstream tasks, external-secrets = a key), NOT the upstream brand logos — keeps the palette and avoids
+timeline, airflow = a DAG fanning out into two downstream tasks, external-secrets = a key, kiali = a magnifier over two linked nodes), NOT the upstream brand logos — keeps the palette and avoids
 trademark issues. Unknown tags fall back to a generic `>_` prompt glyph. To add a tool,
 add a `when` arm to the include and (optionally) note it here. SVGs use `currentColor`;
 styling is in the "Tool icons" block of `assets/style.css`.
@@ -142,8 +146,9 @@ airflow-operator #829, tempo-datasource #259, mimir #16606, alloy #7273, mimir #
 #28979 + #28984 (which share the merge-order-race post, so posts and merged PRs are no
 longer 1:1).
 
-The five remaining unbadged posts are mimir #15709, mimir #15740, karpenter #9264,
-external-secrets #7160 (all four still open upstream) and
+The remaining unbadged posts are mimir #15709, mimir #15740, karpenter #9264,
+external-secrets #7160, argo-cd #31859, kiali #10741, karpenter #10084, mimir #17850,
+mimir #17851 (all still open upstream) and
 argo-cd #28905 (closed unmerged — never badge that one).
 
 ## Post images (added 2026-11-28)
