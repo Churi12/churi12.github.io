@@ -3,12 +3,13 @@ image: /assets/og/2026-06-18-integration-testing-the-mimir-compactor.jpg
 diff_image: /assets/img/2026-06-18-integration-testing-the-mimir-compactor.webp
 pr_repo: grafana/mimir
 pr_number: 15709
-pr_outcome: "open since 2026-06-16 · waiting on review"
+pr_outcome: "merged in 189 days · approved by narqo and wamphlett"
 layout: post
 title: "What it takes to integration-test a Mimir compactor (and why I trust the test)"
 date: 2026-06-18
 author: Miguel Santos
 tags: [mimir]
+pr_status: merged
 ---
 
 I added an integration test to Grafana Mimir's compactor recently, and the interesting part was not the test itself — it was how much the project's test harness forces you to verify behavior against the real thing rather than a mock. If you operate Mimir, the way its integration tests are built is worth understanding, because it tells you exactly what guarantees the compactor actually makes.
@@ -50,3 +51,5 @@ Two practical takeaways from living in this code:
 - **If you ever hack on Mimir,** the integration suite is the fastest way to learn how a component actually behaves, because every test is a runnable, real-container description of a guarantee. Read `integration/compactor_test.go` before you read the compactor source; the tests are the spec.
 
 The test is small — a hundred-odd lines — but writing it meant building the Mimir image locally, running real containers, and watching the thing go green for an honest reason. That is the difference between code that compiles and code I would put my name on.
+
+The test is in [grafana/mimir#15709](https://github.com/grafana/mimir/pull/15709), now merged.
