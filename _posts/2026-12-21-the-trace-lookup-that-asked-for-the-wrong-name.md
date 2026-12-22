@@ -3,12 +3,13 @@ image: /assets/og/2026-12-21-the-trace-lookup-that-asked-for-the-wrong-name.jpg
 diff_image: /assets/img/2026-12-21-the-trace-lookup-that-asked-for-the-wrong-name.webp
 pr_repo: kiali/kiali
 pr_number: 10741
-pr_outcome: "open since 2026-12-21 · maintainers said they will take a look"
+pr_outcome: "merged in 1 day · approved by josunect"
 layout: post
 title: "The trace lookup that asked for the wrong name"
 date: 2026-12-21
 author: Miguel Santos
 tags: [kiali]
+pr_status: merged
 ---
 
 In Istio ambient mode, L7 traffic goes through a waypoint proxy, and the waypoint is what writes the spans. Since Istio 1.31.5 and 1.32.1 those spans are stored under the hostname of the Service the request went to, something like `myapp-stable.demo.svc.cluster.local`. Kiali has a Traces tab on the Service page that is supposed to show them.
@@ -61,4 +62,4 @@ They also found something I did not know. The spans only get the Service hostnam
 
 When an upstream project changes what it writes, the code that reads it does not always follow. Istio changed the span name in a patch release, and the reader in another project kept building the old one. The fix was one argument, but it only showed up for people whose Service names and app labels did not match.
 
-The issue is [kiali/kiali#10738](https://github.com/kiali/kiali/issues/10738) and the change is in [kiali/kiali#10741](https://github.com/kiali/kiali/pull/10741).
+The issue is [kiali/kiali#10738](https://github.com/kiali/kiali/issues/10738) and the change is in [kiali/kiali#10741](https://github.com/kiali/kiali/pull/10741), now merged.
