@@ -115,6 +115,7 @@ Commit, push to `main`, the Actions workflow builds and deploys in ~1 minute.
 - `2026-12-21` The dry-run that picked a random instance type → aws/karpenter-provider-aws#10084
 - `2026-12-22` The scaling rules that only knew one name → grafana/mimir#17850
 - `2026-12-22` The stale marker that looked like lost data → grafana/mimir#17851
+- `2026-12-24` The denied size that stopped every NodePool → aws/karpenter-provider-aws#10109 (follow up of #10084, which is closed; that post has a postscript)
 
 ## Tool icons (added 2026-06-18)
 
@@ -147,7 +148,7 @@ airflow-operator #829, tempo-datasource #259, mimir #16606, alloy #7273, mimir #
 longer 1:1).
 
 The remaining unbadged posts are mimir #15740, karpenter #9264,
-external-secrets #7160, argo-cd #31859, karpenter #10084, mimir #17850,
+external-secrets #7160, argo-cd #31859, karpenter #10084 (closed, replaced by #10109), karpenter #10109, mimir #17850,
 mimir #17851 (all still open upstream) and
 argo-cd #28905 (closed unmerged — never badge that one).
 

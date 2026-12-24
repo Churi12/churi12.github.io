@@ -3,7 +3,7 @@ image: /assets/og/2026-12-21-the-dry-run-that-picked-a-random-instance-type.jpg
 diff_image: /assets/img/2026-12-21-the-dry-run-that-picked-a-random-instance-type.webp
 pr_repo: aws/karpenter-provider-aws
 pr_number: 10084
-pr_outcome: "open since 2026-12-21 · fixes #10085"
+pr_outcome: "closed by me 2026-12-24 · carried into #10109"
 layout: post
 title: "The dry-run that picked a random instance type"
 date: 2026-12-21
@@ -64,3 +64,5 @@ A check is only useful if it tests what will actually happen. This one tested a 
 And when a bug depends on Go map order, run the test more than once against the old code. One green run on the broken version tells you nothing.
 
 The issue is [aws/karpenter-provider-aws#10085](https://github.com/aws/karpenter-provider-aws/issues/10085) and the change is in [aws/karpenter-provider-aws#10084](https://github.com/aws/karpenter-provider-aws/pull/10084).
+
+Postscript, 2026-12-24: the maintainers wanted a more general fix, so I closed #10084 and carried the cheapest type change into [#10109](https://github.com/aws/karpenter-provider-aws/pull/10109). The follow up is in [the denied size that stopped every NodePool](/2026/12/the-denied-size-that-stopped-every-nodepool/).
